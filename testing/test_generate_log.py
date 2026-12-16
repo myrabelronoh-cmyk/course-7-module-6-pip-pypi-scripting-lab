@@ -43,3 +43,8 @@ def test_empty_log_list_creates_empty_file():
         content = file.read()
     assert content == ""
     os.remove(filename)
+
+def test_root_module_exports_generate_log():
+    from generate_log import generate_log as root_generate_log
+
+    assert callable(root_generate_log)
